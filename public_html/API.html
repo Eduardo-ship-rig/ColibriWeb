@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/html.html to edit this template
+-->
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <label>URL de la API: <input type="text" id="URLinput"></label><br><br>
+
+
+        <!-- 2. El botón que dispara todo -->
+       <button onclick="APIREST()">Enviar a Java</button>
+
+        <hr><!-- comment -->
+        <div id="resultado">Esperando Respuesta POST...</div>
+        <script>
+
+
+            function APIREST() {
+                var URL = document.getElementById('URLinput').value;
+                const URLServer = 'http://localhost:8080/api/rest?URL=' + encodeURIComponent(URL);
+                fetch(URLServer)
+                        .then(response => response.text()) // 👈 Usamos .text() porque Java devuelve texto
+                        .then(data => {
+                            // D. Mostramos lo que nos devolvió Java
+                            document.getElementById('resultado').innerText = data;
+                        })
+                        .catch(error => {
+                            document.getElementById('resultado').innerText = "Error: " + error;
+                        });
+
+
+
+            }
+
+        </script>
+    </body>
+</html>

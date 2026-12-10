@@ -1,0 +1,289 @@
+/* --- RESET Y ESTILOS GENERALES --- */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%; 
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffffff;
+    color: #333333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- LÍNEA DIVISORIA PRINCIPAL (FULL WIDTH) --- */
+.hrComplete {
+    border: none;
+    border-top: 2px solid #000; 
+    margin: 0; /* Quitamos márgenes para que vaya de lado a lado */
+    width: 100vw; /* Ocupa el 100% del ancho de la pantalla */
+    display: block; 
+}
+
+/* --- NAV ESTILO OBSIDIAN --- */
+.navbar {
+    background-color: #ffffff;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: border-bottom 0.3s ease, box-shadow 0.3s ease;
+    border-bottom: 1px solid transparent;
+    min-height: 70px;
+}
+
+.navbar.scrolled {
+    border-bottom: 1px solid #e0e0e0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.nav-contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%; 
+}
+
+.nav-izquierda {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #000000;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.nav-brand img {
+    height: 28px;
+    width: auto;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    gap: 5px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #555555;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: #000000;
+}
+
+.nav-links a.active {
+    background-color: #f0f0f0;
+    color: #000000;
+}
+
+.nav-derecha {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-idioma {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #555555;
+    cursor: pointer;
+    font-size: 0.9rem;
+    border: 1px solid #e0e0e0;
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+.nav-idioma:hover {
+    border-color: #bbbbbb;
+    color: #000000;
+}
+
+.nav-derecha-links {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-derecha-links a {
+    text-decoration: none;
+    color: #555555;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.nav-derecha-links a:hover {
+    color: #000000;
+}
+
+/* --- CONTENIDO PRINCIPAL --- */
+.contenido-principal {
+    margin-top: 70px; /* Espacio para el navbar */
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* --- SECCIÓN BIENVENIDA (FULL SCREEN) --- */
+.seccion-bienvenida {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px; 
+    
+    /* Esto hace que la sección ocupe el 100% del alto de la pantalla */
+    min-height: calc(100vh - 70px); 
+}
+
+.columna-logo {
+    flex: 1;
+    display: flex;
+    justify-content: center; 
+}
+
+.logo-colibri {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    display: block;
+    margin: 0 auto; 
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.logo-colibri:hover {
+    transform: scale(1.08);
+    cursor: pointer;
+}
+
+.columna-texto {
+    flex: 1;
+    text-align: left;
+}
+
+.columna-texto h1 {
+    font-size: 2.5rem;
+    color: #000000;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.columna-texto h1 span {
+    color: #e63946;
+}
+
+.columna-texto p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #555555;
+    margin-bottom:  20px;
+}
+
+/* --- BOTÓN CALL TO ACTION (CTA) --- */
+.btn-cta {
+    display: inline-block;
+    background-color: #000000;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-top: 10px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-cta:hover {
+    background-color: #333333;
+    transform: translateY(-2px);
+}
+
+/* --- CONTENEDOR DE PRUEBA (FULL SCREEN) --- */
+.contenedor-prueba {
+    background-color: #0056b3;
+    border-radius: 8px;
+    padding: 30px;
+    max-width: 600px;
+    width: 90%; 
+    
+    /* Hacemos que ocupe el alto de la pantalla y centramos su contenido */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0 auto; 
+    text-align: center;
+}
+
+input, button {
+    padding: 10px;
+    margin: 5px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button {
+    background-color: #0056b3;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background-color: #004494;
+}
+
+#resultado {
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: #333333;
+    color: #ffffff;
+    padding: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    width: 100%;
+    margin-top: auto; 
+}
+
+/* NOTA: Hemos eliminado la regla @media (max-width: 768px). 
+   Ahora el diseño es estático y se verá exactamente igual 
+   en celular, tablet y PC. */

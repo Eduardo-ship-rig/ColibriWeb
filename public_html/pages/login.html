@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Proyecto Colibrí</title>
+    <!-- ¡ESTA LÍNEA ES LA QUE FALTABA! -->
+   
+    <link href="../styles.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+
+    <!-- 1. NAVBAR -->
+    <div id="navbar-container"></div>
+
+    <!-- 2. CONTENIDO PRINCIPAL (Para que empuje el footer hacia abajo) -->
+    <main class="contenido-principal">
+        
+        <!-- Aquí va tu formulario de login -->
+        <div class="contenedor-prueba" style="margin-top: 100px;">
+            <h1>Iniciar Sesión</h1>
+            <hr>
+            <form action="#" method="POST" style="display: flex; flex-direction: column; gap: 15px; text-align: left;">
+                <label>Correo:
+                    <input type="email" placeholder="tu@correo.com" required style="width: 100%;">
+                </label>
+                <label>Contraseña:
+                    <input type="password" placeholder="********" required style="width: 100%;">
+                </label>
+                <button type="submit" style="margin-top: 10px;">Entrar</button>
+                <a href="./user.html">usuario</a>
+            </form>
+        </div>
+
+    </main>
+
+    <!-- 3. FOOTER -->
+    <footer>
+        <p>&copy; 2024 Proyecto Colibrí. Todos los derechos reservados.</p>
+        <p>Creado con pasión y tecnología.</p>
+    </footer>
+
+    <!-- 4. SCRIPTS -->
+    <!-- Cargamos el script que inyecta el navbar -->
+    <script src="../JS/navbar.js" type="text/javascript"></script>
+</body>
+</html>

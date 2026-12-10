@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Proyecto Colibrí</title>
+        <link rel="icon" href="data:,">
+        <link href="styles.css" rel="stylesheet" type="text/css"/>
+
+    </head>
+    <body>
+
+        <!-- 1. NAVBAR  -->
+        <div id="navbar-container"></div>
+
+
+        
+        <!-- 2. CONTENIDO PRINCIPAL -->
+        
+        <main class="contenido-principal">
+
+            <!-- Sección Bienvenida -->
+            <section class="seccion-bienvenida">
+                <div class="columna-logo">
+                    <!-- Mantenemos el logo grande Artboard-1 -->
+                    <img src="https://pub-61a51fc3b85644a89f28e9637c813e28.r2.dev/img/Artboard-1.svg" alt="Logo Proyecto Colibrí" class="logo-colibri"/>
+
+                </div>
+
+                <div class="columna-texto">
+                    <h1>Bienvenidos al <br><span>Proyecto Colibrí</span></h1>
+                    <p>
+                        Un espacio dedicado a la creación de herramientas rápidas, eficientes y elegantes. 
+                        Inspirados en la agilidad del colibrí, conectamos tecnologías modernas para ofrecer 
+                        soluciones innovadoras.
+                    </p>
+                    <p>
+                        Explora nuestras funcionalidades y prueba la conexión con el backend en tiempo real.
+                    </p>
+                    <!-- Nuevo botón CTA -->
+                    <a href="pages/login.html" class="btn-cta">Comenzar ahora</a>
+                </div>
+            </section>
+            
+            <hr class="hrComplete">
+            
+           
+
+            <!-- Tu contenedor de prueba (Sigue intacto) -->
+            <div class="contenedor-prueba">
+                <a href="./API.html"><h2>Ir a prueba de API</h2></a>
+                <hr>
+                <h1>Conectar con Java</h1>
+
+                <label>Nombre: <input type="text" id="nombreInput"></label><br><br>
+                <label>Edad: <input type="number" id="edadInput"></label><br><br>
+
+                <button onclick="enviarDatos()">Enviar a Java</button>
+
+                <hr>
+                <div id="resultado">Esperando...</div>
+            </div>
+
+        </main>
+
+        <!-- 3. FOOTER -->
+        <footer>
+            <p>&copy; 2024 Proyecto Colibrí. Todos los derechos reservados.</p>
+            <p>Creado con pasión y tecnología.</p>
+        </footer>
+
+        <!-- 4. SCRIPTS -->
+        <script src="JS/navbar.js" type="text/javascript"></script>
+        <script src="./JS/main.js"></script>
+        
+
+    </body>
+</html>
