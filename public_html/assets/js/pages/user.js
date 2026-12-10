@@ -1,4 +1,4 @@
-const url = 'http://localhost:8080/api/user';
+const url = `${window.APP_CONFIG.apiBaseUrl}/api/user`;
 
 fetch(url)
     .then(response => {

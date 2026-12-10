@@ -3,6 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/javascript.js to edit this template
  */
 
-const URL = 'http://localhost/8080/api/saludo';
+const URL = `${window.APP_CONFIG.apiBaseUrl}/api/saludo`;
 
 fetch()

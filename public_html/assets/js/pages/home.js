@@ -9,7 +9,7 @@ function enviarDatos() {
         return;
     }
 
-    const url = `http://localhost:8080/api/usuario?nombre=${nombre}&edad=${edad}`;
+    const url = `${window.APP_CONFIG.apiBaseUrl}/api/usuario?nombre=${nombre}&edad=${edad}`;
 
     // Mostramos un mensaje de carga mientras Java responde
     document.getElementById('resultado').innerText = "Conectando con Java...";
@@ -39,7 +39,7 @@ function enviarDatos() {
 // 2. Prueba de conexión inicial (Opcional)
 // Si quieres comprobar si el servidor Java está encendido apenas cargue la página:
 document.addEventListener('DOMContentLoaded', () => {
-    const urlPrueba = `http://localhost:8080/api/usuario?nombre=Prueba&edad=0`;
+    const urlPrueba = `${window.APP_CONFIG.apiBaseUrl}/api/usuario?nombre=Prueba&edad=0`;
     
     fetch(urlPrueba)
         .then(response => {

@@ -18,12 +18,13 @@ Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/html.html to edit this
 
         <hr><!-- comment -->
         <div id="resultado">Esperando Respuesta POST...</div>
+        <script src="./assets/js/config.js"></script>
         <script>
 
 
             function APIREST() {
                 var URL = document.getElementById('URLinput').value;
-                const URLServer = 'http://localhost:8080/api/rest?URL=' + encodeURIComponent(URL);
+                const URLServer = `${window.APP_CONFIG.apiBaseUrl}/api/rest?URL=` + encodeURIComponent(URL);
                 fetch(URLServer)
                         .then(response => response.text()) // 👈 Usamos .text() porque Java devuelve texto
                         .then(data => {

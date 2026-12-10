@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const enCarpetaPages = window.location.pathname.includes('/pages/');
         
         // Si está en pages, sube un nivel (../). Si está en la raíz, busca normal.
-        const rutaNavbar = enCarpetaPages ? '../navbar.html' : 'navbar.html';
+        const rutaNavbar = enCarpetaPages ? '../components/navbar.html' : 'components/navbar.html';
 
         const response = await fetch(rutaNavbar);
         if (!response.ok) throw new Error('No se pudo cargar navbar.html');
