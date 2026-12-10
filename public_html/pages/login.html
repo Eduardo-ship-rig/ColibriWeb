@@ -3,45 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Proyecto Colibrí</title>
-    <!-- ¡ESTA LÍNEA ES LA QUE FALTABA! -->
-   
-    <link href="../styles.css" rel="stylesheet" type="text/css"/>
+    <title>Acceso · Proyecto Colibrí</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @import "Css/login.css";
+        @import "../styles.css";
+    </style>
 </head>
 <body>
 
-    <!-- 1. NAVBAR -->
     <div id="navbar-container"></div>
 
-    <!-- 2. CONTENIDO PRINCIPAL (Para que empuje el footer hacia abajo) -->
     <main class="contenido-principal">
-        
-        <!-- Aquí va tu formulario de login -->
-        <div class="contenedor-prueba" style="margin-top: 100px;">
-            <h1>Iniciar Sesión</h1>
-            <hr>
-            <form action="#" method="POST" style="display: flex; flex-direction: column; gap: 15px; text-align: left;">
-                <label>Correo:
-                    <input type="email" placeholder="tu@correo.com" required style="width: 100%;">
-                </label>
-                <label>Contraseña:
-                    <input type="password" placeholder="********" required style="width: 100%;">
-                </label>
-                <button type="submit" style="margin-top: 10px;">Entrar</button>
-                <a href="./user.html">usuario</a>
+
+        <section class="auth-card" aria-label="Autenticación de usuario">
+            <div class="auth-header">
+                <span class="auth-badge">Proyecto Colibrí</span>
+                <h1 id="auth-titulo">Bienvenido de nuevo</h1>
+                <p id="auth-subtitulo">Ingresa con tu cuenta o crea una nueva para comenzar.</p>
+            </div>
+
+            <div class="tabs-acceso" role="tablist">
+                <button type="button" id="btn-tab-login" class="tab-btn activo" role="tab" aria-selected="true">
+                    Iniciar sesión
+                </button>
+                <button type="button" id="btn-tab-registro" class="tab-btn" role="tab" aria-selected="false">
+                    Crear cuenta
+                </button>
+            </div>
+
+            <form id="form-login" class="form-auth" action="#" method="POST">
+                <div class="campo">
+                    <label for="login-correo">Correo electrónico</label>
+                    <input type="email" id="login-correo" name="correo" placeholder="nombre@ejemplo.com" required autocomplete="email">
+                </div>
+
+                <div class="campo">
+                    <label for="login-password">Contraseña</label>
+                    <div class="input-password">
+                        <input type="password" id="login-password" name="password" placeholder="••••••••" required autocomplete="current-password">
+                        <button type="button" class="btn-toggle-pass" data-target="login-password" aria-label="Mostrar contraseña" aria-pressed="false">
+                            <svg class="icono-ojo" viewBox="0 0 24 24">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg class="icono-ojo-cerrado oculto" viewBox="0 0 24 24">
+                                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Entrar</button>
+
+                <div class="auth-footer-link">
+                    <a href="./user.html">Ir al panel de usuario</a>
+                </div>
             </form>
-        </div>
+
+            <form id="form-registro" class="form-auth oculto" action="#" method="POST">
+                <div class="campo">
+                    <label for="reg-nombre">Nombre completo</label>
+                    <input type="text" id="reg-nombre" name="nombre" placeholder="Tu nombre" required autocomplete="name">
+                </div>
+
+                <div class="campo">
+                    <label for="reg-correo">Correo electrónico</label>
+                    <input type="email" id="reg-correo" name="correo" placeholder="nombre@ejemplo.com" required autocomplete="email">
+                </div>
+
+                <div class="campo">
+                    <label for="reg-password">Contraseña</label>
+                    <div class="input-password">
+                        <input type="password" id="reg-password" name="password" placeholder="Mínimo 8 caracteres" minlength="8" required autocomplete="new-password">
+                        <button type="button" class="btn-toggle-pass" data-target="reg-password" aria-label="Mostrar contraseña" aria-pressed="false">
+                            <svg class="icono-ojo" viewBox="0 0 24 24">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg class="icono-ojo-cerrado oculto" viewBox="0 0 24 24">
+                                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="reg-confirmar">Confirmar contraseña</label>
+                    <div class="input-password">
+                        <input type="password" id="reg-confirmar" name="confirmar_password" placeholder="Repite tu contraseña" minlength="8" required autocomplete="new-password">
+                        <button type="button" class="btn-toggle-pass" data-target="reg-confirmar" aria-label="Mostrar contraseña" aria-pressed="false">
+                            <svg class="icono-ojo" viewBox="0 0 24 24">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg class="icono-ojo-cerrado oculto" viewBox="0 0 24 24">
+                                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Crear cuenta</button>
+            </form>
+
+            <div id="mensaje-auth" class="mensaje-auth" role="status" aria-live="polite"></div>
+        </section>
 
     </main>
 
-    <!-- 3. FOOTER -->
     <footer>
         <p>&copy; 2024 Proyecto Colibrí. Todos los derechos reservados.</p>
         <p>Creado con pasión y tecnología.</p>
     </footer>
 
-    <!-- 4. SCRIPTS -->
-    <!-- Cargamos el script que inyecta el navbar -->
     <script src="../JS/navbar.js" type="text/javascript"></script>
+    <script src="backend-js/Registro.js" type="text/javascript"></script>
 </body>
 </html>
