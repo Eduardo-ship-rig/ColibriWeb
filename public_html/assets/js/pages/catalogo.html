@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Catálogo de Plantillas - Word</title>
+        <style>
+            /* Reset y estilos base */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+
+            body {
+                background-color: #121212;
+                color: #ffffff;
+                padding: 40px 60px;
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+            }
+
+            /* Título de la sección */
+            .section-title {
+                display: flex;
+                align-items: center;
+                font-size: 20px;
+                font-weight: 600;
+                margin-bottom: 30px;
+                color: #ffffff;
+            }
+
+            .section-title::before {
+                content: '⌄';
+                margin-right: 12px;
+                font-size: 18px;
+                color: #888;
+            }
+
+            /* Contenedor del catálogo */
+            .templates-grid {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 25px;
+                margin-bottom: 20px;
+            }
+
+            /* Tarjeta individual */
+            .template-card {
+                width: 160px;
+                cursor: pointer;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            /* Imagen/Preview de la plantilla */
+            .template-image {
+                width: 100%;
+                height: 220px;
+                background-color: #fff;
+                border: 2px solid transparent;
+                border-radius: 6px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                overflow: hidden;
+                position: relative;
+                transition: all 0.2s ease;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            }
+
+            /* Efecto hover */
+            .template-card:hover .template-image {
+                border-color: #4db8ff;
+                transform: translateY(-2px);
+                box-shadow: 0 6px 12px rgba(77, 184, 255, 0.2);
+            }
+
+            /* Tarjeta activa (seleccionada) */
+            .template-card.active .template-image {
+                border-color: #4db8ff;
+            }
+
+            /* Simulación de hoja en blanco */
+            .blank-page {
+                width: 60%;
+                height: 75%;
+                background-color: #f0f0f0;
+                border: 1px solid #ccc;
+                box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            }
+
+            /* Imágenes reales de plantillas */
+            .template-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            /* Nombre de la plantilla */
+            .template-name {
+                margin-top: 12px;
+                font-size: 13px;
+                text-align: center;
+                color: #ccc;
+                line-height: 1.3;
+                width: 100%;
+                padding: 0 5px;
+            }
+
+            /* Enlace "Más plantillas" */
+            .more-templates {
+                align-self: flex-end;
+                color: #4db8ff;
+                font-size: 14px;
+                cursor: pointer;
+                margin-top: 10px;
+                text-decoration: none;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+            }
+
+            .more-templates:hover {
+                text-decoration: underline;
+            }
+        </style>
+    </head>
+    <body>
+
+        <!-- Título de la sección (igual que en Word) -->
+        <div class="section-title">Nueva</div>
+
+        <!-- Catálogo de plantillas -->
+        <div class="templates-grid">
+
+            <!-- 1. Documento en blanco (Activo por defecto) -->
+            <div class="template-card active">
+                <div class="template-image">
+                    <div class="blank-page"></div>
+                </div>
+                <div class="template-name">Documento en blanco</div>
+            </div>
+
+            <!-- 2. Informe -->
+            <div class="template-card">
+                <div class="template-image">
+                    <!-- Usando un generador de imágenes para simular la portada -->
+                    <img src="https://placehold.co/160x220/2b579a/white?text=Informe" alt="Informe">
+                </div>
+                <div class="template-name">Informe</div>
+            </div>
+
+            <!-- 3. Tutorial -->
+            <div class="template-card">
+                <div class="template-image">
+                    <img src="https://placehold.co/160x220/4472c4/white?text=Tutorial" alt="Tutorial">
+                </div>
+                <div class="template-name">Tutorial para insertar su prim...</div>
+            </div>
+
+            <!-- 4. Bienvenida -->
+            <div class="template-card">
+                <div class="template-image">
+                    <img src="https://placehold.co/160x220/5b9bd5/white?text=Bienvenida" alt="Bienvenida">
+                </div>
+                <div class="template-name">Le damos la bienvenida a W...</div>
+            </div>
+
+            <!-- 5. Espaciado simple -->
+            <div class="template-card">
+                <div class="template-image">
+                    <img src="https://placehold.co/160x220/e0e0e0/333?text=Espaciado" alt="Espaciado simple">
+                </div>
+                <div class="template-name">Espaciado simple (en blanco)</div>
+            </div>
+
+            <!-- 6. Currículum -->
+            <div class="template-card">
+                <div class="template-image">
+                    <img src="https://placehold.co/160x220/8ea9db/white?text=CV" alt="Currículum">
+                </div>
+                <div class="template-name">Currículum vitae azul y gris</div>
+            </div>
+
+        </div>
+
+        <!-- Enlace inferior derecho -->
+        <a href="#" class="more-templates">Más plantillas &rarr;</a>
+
+    </body>
+</html>
