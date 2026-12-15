@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Hoja Blanca tipo Excalidraw</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: system-ui, sans-serif;
+      background: #f0f0f0; /* gris alrededor para ver la "hoja" */
+    }
+
+    /* Barra de herramientas flotante */
+    .toolbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+      z-index: 10;
+    }
+
+    .toolbar button, .toolbar input[type="color"] {
+      border: none;
+      background: #f3f3f3;
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .toolbar button:hover { background: #e0e0e0; }
+    .toolbar button.active { background: #6965db; color: #fff; }
+
+    .toolbar input[type="range"] { width: 80px; }
+
+    /* La "hoja" blanca */
+    #canvas {
+      display: block;
+      background: #ffffff;
+      cursor: crosshair;
+      /* Sombra sutil para simular hoja */
+      box-shadow: 0 0 0 1px #ddd;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de herramientas -->
+  <div class="toolbar">
+    <button id="btnLapiz" class="active">✏️ new table</button>
+    <button id="btnBorrador">🧽 Borrador</button>
+    <input type="color" id="colorPicker" value="#000000" title="Color">
+    <input type="range" id="grosor" min="1" max="30" value="3" title="Grosor">
+    <button id="btnLimpiar">🗑️ Limpiar</button>
+    <button id="btnDescargar">⬇️ PNG</button>
+  </div>
+
+  <!-- Lienzo -->
+  <canvas id="canvas"></canvas>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    // --- Ajustar tamaño del canvas a la ventana ---
+    function resizeCanvas() {
+      // Guardar lo dibujado antes de redimensionar
+      const imagen = canvas.toDataURL();
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      // Fondo blanco (la "hoja")
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Restaurar lo dibujado
+      const img = new Image();
+      img.onload = () => ctx.drawImage(img, 0, 0);
+      img.src = imagen;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // --- Estado de la herramienta ---
+    let dibujando = false;
+    let herramienta = 'lapiz'; // 'lapiz' | 'borrador'
+    let color = '#000000';
+    let grosor = 3;
+
+    // --- Eventos de la barra ---
+    const btnLapiz = document.getElementById('btnLapiz');
+    const btnBorrador = document.getElementById('btnBorrador');
+    const colorPicker = document.getElementById('colorPicker');
+    const grosorInput = document.getElementById('grosor');
+
+    btnLapiz.onclick = () => {
+      herramienta = 'lapiz';
+      btnLapiz.classList.add('active');
+      btnBorrador.classList.remove('active');
+      canvas.style.cursor = 'crosshair';
+    };
+
+    btnBorrador.onclick = () => {
+      herramienta = 'borrador';
+      btnBorrador.classList.add('active');
+      btnLapiz.classList.remove('active');
+      canvas.style.cursor = 'cell';
+    };
+
+    colorPicker.oninput = (e) => color = e.target.value;
+    grosorInput.oninput = (e) => grosor = parseInt(e.target.value);
+
+    document.getElementById('btnLimpiar').onclick = () => {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    };
+
+    document.getElementById('btnDescargar').onclick = () => {
+      const enlace = document.createElement('a');
+      enlace.download = 'mi-dibujo.png';
+      enlace.href = canvas.toDataURL('image/png');
+      enlace.click();
+    };
+
+    // --- Utilidad: obtener posición del mouse/touch ---
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clienteX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clienteY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clienteX - rect.left,
+        y: clienteY - rect.top
+      };
+    }
+
+    // --- Empezar a dibujar ---
+    function empezar(e) {
+      e.preventDefault();
+      dibujando = true;
+      const { x, y } = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+    }
+
+    // --- Dibujar mientras se mueve ---
+    function dibujar(e) {
+      if (!dibujando) return;
+      e.preventDefault();
+      const { x, y } = getPos(e);
+
+      ctx.lineTo(x, y);
+      ctx.strokeStyle = herramienta === 'borrador' ? '#ffffff' : color;
+      ctx.lineWidth = herramienta === 'borrador' ? grosor * 3 : grosor;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+    }
+
+    // --- Terminar el trazo ---
+    function terminar() {
+      dibujando = false;
+      ctx.closePath();
+    }
+
+    // --- Eventos de mouse ---
+    canvas.addEventListener('mousedown', empezar);
+    canvas.addEventListener('mousemove', dibujar);
+    canvas.addEventListener('mouseup', terminar);
+    canvas.addEventListener('mouseleave', terminar);
+
+    // --- Eventos táctiles (móvil) ---
+    canvas.addEventListener('touchstart', empezar, { passive: false });
+    canvas.addEventListener('touchmove', dibujar, { passive: false });
+    canvas.addEventListener('touchend', terminar);
+  </script>
+</body>
+</html>

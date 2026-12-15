@@ -39,6 +39,42 @@ function enviarDatos() {
 // 2. Prueba de conexión inicial (Opcional)
 // Si quieres comprobar si el servidor Java está encendido apenas cargue la página:
 document.addEventListener('DOMContentLoaded', () => {
+    const artCard = document.querySelector('.home-art-card');
+    const visual = artCard?.closest('.home-visual');
+    const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (artCard && visual && supportsHover && !prefersReducedMotion) {
+        let bounds;
+
+        visual.addEventListener('pointerenter', () => {
+            bounds = artCard.getBoundingClientRect();
+        });
+
+        visual.addEventListener('pointermove', (event) => {
+            if (event.pointerType === 'touch') return;
+            if (!bounds) bounds = artCard.getBoundingClientRect();
+
+            const x = Math.max(-0.5, Math.min(0.5, (event.clientX - bounds.left) / bounds.width - 0.5));
+            const y = Math.max(-0.5, Math.min(0.5, (event.clientY - bounds.top) / bounds.height - 0.5));
+
+            artCard.style.setProperty('--tilt-x', `${-y * 24}deg`);
+            artCard.style.setProperty('--tilt-y', `${x * 28}deg`);
+            artCard.style.setProperty('--image-x', `${x * 5}px`);
+            artCard.style.setProperty('--image-y', `${y * 5}px`);
+            artCard.classList.add('is-tilting');
+        });
+
+        visual.addEventListener('pointerleave', () => {
+            bounds = undefined;
+            artCard.classList.remove('is-tilting');
+            artCard.style.removeProperty('--tilt-x');
+            artCard.style.removeProperty('--tilt-y');
+            artCard.style.removeProperty('--image-x');
+            artCard.style.removeProperty('--image-y');
+        });
+    }
+
     const urlPrueba = `${window.APP_CONFIG.apiBaseUrl}/api/usuario?nombre=Prueba&edad=0`;
     
     fetch(urlPrueba)

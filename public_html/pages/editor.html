@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Diseña visualmente un esquema de base de datos con Colibrí.">
+    <title>Editor visual · Colibrí</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link href="../assets/css/styles.css" rel="stylesheet" type="text/css">
+    <link href="../assets/css/editor.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <div id="navbar-container"></div>
+    <main class="editor-page">
+        <header class="editor-project-bar">
+            <div class="editor-project-heading">
+                <span class="editor-project-mark" aria-hidden="true">C</span>
+                <label for="project-name">Proyecto</label>
+                <input id="project-name" type="text" maxlength="60" value="Mi proyecto" aria-label="Nombre del proyecto">
+                <span class="editor-phase">Fase 1 · Guardado local</span>
+            </div>
+            <div class="editor-project-actions">
+                <span id="save-status" class="editor-save-status" role="status" aria-live="polite">Listo</span>
+                <button id="new-project" class="editor-button editor-button-quiet" type="button">Nuevo</button>
+                <button id="export-png" class="editor-button editor-button-quiet" type="button">Exportar PNG</button>
+                <button id="open-sql" class="editor-button editor-button-primary" type="button">Generar SQL</button>
+            </div>
+        </header>
+
+        <nav class="editor-toolbar" aria-label="Herramientas del lienzo">
+            <div class="editor-tool-group" role="group" aria-label="Herramientas">
+                <button class="editor-tool is-active" type="button" data-tool="select" aria-pressed="true" title="Seleccionar y mover (V)">↖ <span>Seleccionar</span></button>
+                <button class="editor-tool" type="button" data-tool="pen" aria-pressed="false" title="Dibujar con lápiz (P)">✎ <span>Lápiz</span></button>
+                <button class="editor-tool" type="button" data-tool="shape" aria-pressed="false" title="Dibujar un boceto rectangular (R)">▱ <span>Forma</span></button>
+                <button class="editor-tool" type="button" data-tool="note" aria-pressed="false" title="Añadir una nota (N)">T <span>Nota</span></button>
+                <button class="editor-tool" type="button" data-tool="eraser" aria-pressed="false" title="Borrar trazos, notas y formas (E)">⌫ <span>Borrador</span></button>
+                <button class="editor-tool" type="button" data-tool="relation" aria-pressed="false" title="Conectar dos tablas (L)">⌁ <span>Relación</span></button>
+            </div>
+            <span class="editor-toolbar-divider" aria-hidden="true"></span>
+            <label class="editor-setting" for="stroke-color">
+                <span>Color</span>
+                <input id="stroke-color" type="color" value="#244c37">
+            </label>
+            <label class="editor-setting editor-width-setting" for="stroke-width">
+                <span>Grosor <output id="stroke-width-value">3</output></span>
+                <input id="stroke-width" type="range" min="1" max="14" value="3">
+            </label>
+            <button id="undo-action" class="editor-tool editor-history-button" type="button" title="Deshacer (Ctrl+Z)" disabled>↶ <span>Deshacer</span></button>
+            <button id="redo-action" class="editor-tool editor-history-button" type="button" title="Rehacer (Ctrl+Y)" disabled>↷ <span>Rehacer</span></button>
+            <button id="add-table" class="editor-button editor-add-table" type="button"><span aria-hidden="true">＋</span> Nueva tabla</button>
+        </nav>
+
+        <section class="editor-workspace" aria-label="Espacio de diseño">
+            <div id="canvas-viewport" class="editor-canvas-viewport">
+                <canvas id="scene-canvas" aria-label="Lienzo de diseño; usa las herramientas para dibujar y organizar el esquema"></canvas>
+                <div id="canvas-context-menu" class="editor-context-menu" hidden>
+                    <button type="button" data-context-action="convert" hidden>Convertir en tabla</button>
+                    <button type="button" data-context-action="delete">Eliminar elemento</button>
+                </div>
+            </div>
+            <aside class="editor-sidebar" aria-label="Elementos del esquema">
+                <div class="editor-sidebar-heading">
+                    <div><p>MODELO</p><h2>Tablas y relaciones</h2></div>
+                    <button id="sidebar-add-table" class="editor-icon-button" type="button" aria-label="Añadir tabla" title="Añadir tabla">＋</button>
+                </div>
+                <p class="editor-sidebar-hint">Las tablas y relaciones de esta lista forman el esquema que se exporta a SQL.</p>
+                <div id="schema-list" class="editor-schema-list"></div>
+                <div class="editor-sidebar-footer">
+                    <span id="schema-summary">0 tablas · 0 relaciones</span>
+                    <span class="editor-local-badge"><i></i> Solo en este navegador</span>
+                </div>
+            </aside>
+        </section>
+        <div id="editor-announcement" class="editor-announcement" role="status" aria-live="polite"></div>
+    </main>
+
+    <dialog id="note-dialog" class="editor-dialog">
+        <form id="note-form">
+            <div class="editor-dialog-heading"><span class="editor-dialog-kicker">ANOTACIÓN</span><h2>Añadir una nota</h2></div>
+            <label class="editor-form-field" for="note-text">Texto de la nota<textarea id="note-text" rows="3" maxlength="300" required placeholder="Escribe una idea o pregunta..."></textarea></label>
+            <p class="editor-dialog-help">Las notas son apuntes visuales: no se incluyen en el SQL.</p>
+            <div class="editor-dialog-actions"><button class="editor-button editor-button-quiet" type="button" data-close-dialog>Cancelar</button><button class="editor-button editor-button-primary" type="submit">Colocar nota</button></div>
+        </form>
+    </dialog>
+
+    <dialog id="table-dialog" class="editor-dialog">
+        <form id="table-form">
+            <div class="editor-dialog-heading"><span class="editor-dialog-kicker">MODELO RELACIONAL</span><h2 id="table-dialog-title">Nueva tabla</h2></div>
+            <label class="editor-form-field" for="table-name">Nombre de la tabla<input id="table-name" type="text" maxlength="50" required placeholder="ej. clientes"></label>
+            <label class="editor-form-field" for="table-columns">Columnas <textarea id="table-columns" rows="6" required spellcheck="false">id: UUID primary key
+nombre: TEXT
+correo: TEXT</textarea></label>
+            <p class="editor-dialog-help">Una columna por línea, con formato <code>nombre: TIPO</code>. Añade <code>primary key</code> para marcar la llave primaria.</p>
+            <p id="table-form-error" class="editor-form-error" role="alert"></p>
+            <div class="editor-dialog-actions">
+                <button id="delete-table" class="editor-button editor-button-danger" type="button" hidden>Eliminar tabla</button>
+                <span></span>
+                <button class="editor-button editor-button-quiet" type="button" data-close-dialog>Cancelar</button>
+                <button class="editor-button editor-button-primary" type="submit">Guardar tabla</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="relation-dialog" class="editor-dialog">
+        <form id="relation-form">
+            <div class="editor-dialog-heading"><span class="editor-dialog-kicker">RELACIÓN</span><h2>Conectar tablas</h2></div>
+            <p id="relation-summary" class="editor-relation-summary"></p>
+            <label class="editor-form-field" for="relation-parent-column">Llave primaria de la tabla principal<select id="relation-parent-column" required></select></label>
+            <label class="editor-form-field" for="relation-child-column">Nombre de la llave foránea en la tabla relacionada<input id="relation-child-column" type="text" maxlength="50" required></label>
+            <p class="editor-dialog-help">Si la columna foránea no existe, Colibrí la añade al modelo con el mismo tipo que la llave primaria.</p>
+            <p id="relation-form-error" class="editor-form-error" role="alert"></p>
+            <div class="editor-dialog-actions"><button class="editor-button editor-button-quiet" type="button" data-close-dialog>Cancelar</button><button class="editor-button editor-button-primary" type="submit">Crear relación</button></div>
+        </form>
+    </dialog>
+
+    <dialog id="sql-dialog" class="editor-dialog editor-sql-dialog">
+        <div class="editor-dialog-heading"><span class="editor-dialog-kicker">EXPORTAR ESQUEMA</span><h2>SQL para PostgreSQL</h2></div>
+        <p class="editor-dialog-help">El SQL se genera desde las tablas y relaciones del modelo. Revisa el resultado antes de ejecutarlo.</p>
+        <pre id="sql-output" class="editor-sql-output"></pre>
+        <p id="sql-error" class="editor-form-error" role="alert"></p>
+        <div class="editor-dialog-actions"><button class="editor-button editor-button-quiet" type="button" data-close-dialog>Cerrar</button><button id="download-sql" class="editor-button editor-button-primary" type="button">Descargar .sql</button></div>
+    </dialog>
+
+    <script src="../assets/js/components/navbar.js" type="text/javascript"></script>
+    <script type="module" src="../assets/js/editor/editor.mjs"></script>
+</body>
+</html>

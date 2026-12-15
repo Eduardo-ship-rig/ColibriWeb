@@ -3,8 +3,12 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Proyecto Colibrí</title>
+        <meta name="description" content="Diseña bases de datos de forma visual: bosqueja ideas, conviértelas en tablas relacionadas y exporta SQL para PostgreSQL.">
+        <title>Colibrí — Diseña bases de datos visualmente</title>
         <link rel="icon" href="data:,">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
         <link href="assets/css/styles.css" rel="stylesheet" type="text/css"/>
 
     </head>
@@ -16,51 +20,146 @@
 
         
         <!-- 2. CONTENIDO PRINCIPAL -->
-        
-        <main class="contenido-principal">
-
-            <!-- Sección Bienvenida -->
-            <section class="seccion-bienvenida">
-                <div class="columna-logo">
-                    <!-- Mantenemos el logo grande Artboard-1 -->
-                    <img src="https://pub-61a51fc3b85644a89f28e9637c813e28.r2.dev/img/Artboard-1.svg" alt="Logo Proyecto Colibrí" class="logo-colibri"/>
-
+        <main class="contenido-principal home-main">
+            <section class="home-hero" aria-labelledby="home-title">
+                <div class="home-hero-copy">
+                    <p class="home-eyebrow"><span aria-hidden="true"></span> DISEÑA BASES DE DATOS A TU MANERA</p>
+                    <h1 id="home-title">De una idea<br><span>a una base real.</span></h1>
+                    <p class="home-intro">
+                        Dibuja cómo imaginas tus datos. Colibrí te ayudará a convertir tus bocetos
+                        en tablas y relaciones, probar el esquema y exportar SQL para PostgreSQL.
+                    </p>
+                    <div class="home-actions">
+                        <a href="pages/editor.html" class="home-button home-button-primary">
+                            Abrir el editor visual <span aria-hidden="true">→</span>
+                        </a>
+                        <a href="#fase-uno" class="home-button home-button-secondary">Ver alcance del MVP</a>
+                    </div>
+                    <div class="home-note">
+                        <span class="home-note-icon" aria-hidden="true">✓</span>
+                        <span>Fase 1 en desarrollo · guardado local en el navegador</span>
+                    </div>
                 </div>
 
-                <div class="columna-texto">
-                    <h1>Bienvenidos al <br><span>Proyecto Colibrí</span></h1>
-                    <p>
-                        Un espacio dedicado a la creación de herramientas rápidas, eficientes y elegantes. 
-                        Inspirados en la agilidad del colibrí, conectamos tecnologías modernas para ofrecer 
-                        soluciones innovadoras.
-                    </p>
-                    <p>
-                        Explora nuestras funcionalidades y prueba la conexión con el backend en tiempo real.
-                    </p>
-                    <!-- Nuevo botón CTA -->
-                    <a href="pages/login.html" class="btn-cta">Comenzar ahora</a>
+                <div class="home-visual">
+                    <div class="home-visual-orbit home-visual-orbit-one"></div>
+                    <div class="home-visual-orbit home-visual-orbit-two"></div>
+                    <div class="home-art-card" aria-label="Vista conceptual del editor visual de Colibrí">
+                        <div class="home-editor-window">
+                            <div class="home-editor-topbar">
+                                <span class="home-editor-brand">colibrí</span>
+                                <span class="home-editor-project">tienda_online</span>
+                                <span class="home-editor-export"><span aria-hidden="true">↓</span> SQL</span>
+                            </div>
+                            <div class="home-editor-canvas">
+                                <div class="home-editor-tools" aria-hidden="true">
+                                    <span class="is-selected">↖</span><span>✎</span><span>▱</span><span>T</span>
+                                </div>
+                                <svg class="home-editor-relations" viewBox="0 0 400 280" role="img" aria-label="Relación entre las tablas clientes y pedidos">
+                                    <path d="M182 133 C223 133 176 172 215 172"></path>
+                                    <circle cx="182" cy="133" r="3"></circle>
+                                    <circle cx="215" cy="172" r="3"></circle>
+                                </svg>
+                                <article class="home-db-table home-db-table-clients">
+                                    <header><span class="home-table-symbol" aria-hidden="true">▦</span><strong>clientes</strong><span>•••</span></header>
+                                    <div><b>🔑</b><span>id</span><small>UUID</small></div>
+                                    <div><span class="home-table-spacer"></span><span>nombre</span><small>TEXT</small></div>
+                                    <div><span class="home-table-spacer"></span><span>correo</span><small>TEXT</small></div>
+                                </article>
+                                <article class="home-db-table home-db-table-orders">
+                                    <header><span class="home-table-symbol" aria-hidden="true">▦</span><strong>pedidos</strong><span>•••</span></header>
+                                    <div><b>🔑</b><span>id</span><small>UUID</small></div>
+                                    <div><span class="home-table-spacer"></span><span>cliente_id</span><small>UUID</small></div>
+                                    <div><span class="home-table-spacer"></span><span>total</span><small>DECIMAL</small></div>
+                                </article>
+                                <div class="home-editor-note"><span aria-hidden="true">✎</span> revisar pagos</div>
+                            </div>
+                            <div class="home-editor-status">
+                                <span><i></i> Esquema visual</span>
+                                <span>2 tablas · 1 relación</span>
+                            </div>
+                        </div>
+                        <div class="home-art-caption">
+                            <span class="home-art-indicator" aria-hidden="true"></span>
+                            <span>Vista conceptual · Fase 1</span>
+                        </div>
+                        <div class="home-floating-card">
+                            <span class="home-floating-icon" aria-hidden="true">SQL</span>
+                            <span><strong>Diseño → SQL</strong><small>PostgreSQL · objetivo del MVP</small></span>
+                        </div>
+                    </div>
                 </div>
             </section>
-            
-            <hr class="hrComplete">
-            
-           
 
-            <!-- Tu contenedor de prueba (Sigue intacto) -->
-            <div class="contenedor-prueba">
-                <a href="./API.html"><h2>Ir a prueba de API</h2></a>
-                <hr>
-                <h1>Conectar con Java</h1>
+            <section class="home-features" id="flujo-colibri" aria-labelledby="features-title">
+                <div class="home-features-heading">
+                    <p class="home-eyebrow"><span aria-hidden="true"></span> DEL BOCETO AL ESQUEMA</p>
+                    <h2 id="features-title">Tu idea evoluciona sin perderse en el camino</h2>
+                </div>
+                <article class="home-feature-card">
+                    <span class="home-feature-icon home-flow-icon-sketch" aria-hidden="true">01</span>
+                    <span class="home-feature-content">
+                        <strong>Bosqueja libremente</strong>
+                        <span>Anota ideas, dibuja formas y organiza el problema en una hoja visual.</span>
+                    </span>
+                </article>
+                <article class="home-feature-card">
+                    <span class="home-feature-icon home-flow-icon-model" aria-hidden="true">02</span>
+                    <span class="home-feature-content">
+                        <strong>Conviértelo en modelo</strong>
+                        <span>Crea tablas con columnas y conecta sus relaciones desde el mismo lienzo.</span>
+                    </span>
+                </article>
+                <article class="home-feature-card">
+                    <span class="home-feature-icon home-flow-icon-export" aria-hidden="true">03</span>
+                    <span class="home-feature-content">
+                        <strong>Prueba y exporta</strong>
+                        <span>Prepara datos de ejemplo y genera SQL para crear tu esquema en PostgreSQL.</span>
+                    </span>
+                </article>
+            </section>
 
-                <label>Nombre: <input type="text" id="nombreInput"></label><br><br>
-                <label>Edad: <input type="number" id="edadInput"></label><br><br>
+            <section class="home-mvp-section" id="fase-uno" aria-labelledby="mvp-title">
+                <div class="home-mvp-copy">
+                    <p class="home-eyebrow"><span aria-hidden="true"></span> PRIMERA ETAPA · MVP</p>
+                    <h2 id="mvp-title">Empieza simple.<br><span>Construye con confianza.</span></h2>
+                    <p>La primera versión se enfoca en diseñar y exportar. Tus bocetos son anotaciones; las tablas y relaciones pertenecen al modelo que genera el SQL.</p>
+                </div>
+                <div class="home-mvp-list">
+                    <div><span>01</span><strong>Lienzo para lápiz, notas y formas</strong><small>Las anotaciones no alteran el esquema.</small></div>
+                    <div><span>02</span><strong>Tablas y relaciones conectadas al modelo</strong><small>Una sola fuente de verdad para el diseño.</small></div>
+                    <div><span>03</span><strong>Guardar en el navegador y exportar SQL</strong><small>PostgreSQL primero; otros destinos, después.</small></div>
+                </div>
+            </section>
 
-                <button onclick="enviarDatos()">Enviar a Java</button>
+            <section class="home-api-section" id="prueba-api" aria-labelledby="api-title">
+                <div class="home-api-copy">
+                    <p class="home-eyebrow"><span aria-hidden="true"></span> DEMOSTRACIÓN TÉCNICA</p>
+                    <h2 id="api-title">La conexión actual con Spring</h2>
+                    <p>
+                        Esta prueba independiente envía nombre y edad a la API actual.
+                        No forma parte todavía del editor visual ni administra una base de datos.
+                    </p>
+                    <a href="API.html" class="home-text-link">Abrir prueba de API <span aria-hidden="true">→</span></a>
+                </div>
 
-                <hr>
-                <div id="resultado">Esperando...</div>
-            </div>
-
+                <div class="home-api-card">
+                    <label class="home-field" for="nombreInput">
+                        <span>Nombre</span>
+                        <input type="text" id="nombreInput" placeholder="Escribe tu nombre">
+                    </label>
+                    <label class="home-field" for="edadInput">
+                        <span>Edad</span>
+                        <input type="number" id="edadInput" min="0" placeholder="Tu edad">
+                    </label>
+                    <button class="home-button home-button-primary home-api-submit" type="button" onclick="enviarDatos()">
+                        Enviar ejemplo <span aria-hidden="true">→</span>
+                    </button>
+                    <div id="resultado" class="home-api-result" role="status" aria-live="polite">
+                        Esperando datos para conectar...
+                    </div>
+                </div>
+            </section>
         </main>
 
         <!-- 3. FOOTER -->
